@@ -8,10 +8,10 @@
     });
   });
 
-  // 圖卡全部顯示／隱藏（預設收合）
+  // 圖卡全部顯示／隱藏（預設隨答案區一起展開）
   var cards = document.querySelectorAll('details.cards'), cardBtn = document.querySelector('[data-toggle-cards]');
   function syncCards() {
-    var open = Array.prototype.every.call(cards, function (d) { return d.open; });
+    var open = Array.prototype.every.call(cards, function (d) { return d.open && d.closest('details.answer').open; }); // 看得到才算顯示
     cardBtn.textContent = open ? '隱藏全部圖卡' : '顯示全部圖卡';
     cardBtn.setAttribute('aria-pressed', open);
   }
@@ -21,7 +21,7 @@
       cards.forEach(function (d) { d.open = show; });
       if (show) document.querySelectorAll('details.answer').forEach(function (d) { d.open = true; }); // 答案區收合時也要看得到圖卡
     });
-    cards.forEach(function (d) { d.addEventListener('toggle', syncCards); });
+    document.querySelectorAll('details.cards, details.answer').forEach(function (d) { d.addEventListener('toggle', syncCards); });
   }
 
   // 列印按鈕：嵌入框架（線上發佈版）中無法列印，故隱藏
