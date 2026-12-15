@@ -76,7 +76,7 @@
   var re = new RegExp(names.map(function (n) { return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'g');
 
   // 每個區塊中，同一個詞只標第一次，避免滿版底線
-  document.querySelectorAll('.icard, .info-bar, .memo, .oneline').forEach(function (box) {
+  document.querySelectorAll('.icard, .info-bar, .memo, .oneline, .best').forEach(function (box) {
     var seen = {}, nodes = [], n;
     var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
     while ((n = w.nextNode())) {

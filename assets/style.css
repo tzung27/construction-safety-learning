@@ -385,3 +385,14 @@ details.answer > .inner { padding: 16px 14px 18px; }
 .cards > .info, .cards > .userfig { margin: 14px; }
 @media (max-width: 600px) { .cards > .info, .cards > .userfig { margin: 10px 8px; } }
 @media print { .cards { border: 0; } .cards > summary { display: none; } }
+
+/* ===== 最佳解答 ===== */
+.best { margin-top: 20px; background: #eaf6ef; border: 2px solid #2e7d5b; border-radius: 14px; padding: 14px 20px 16px; color: #14213d; font-size: 17.5px; line-height: 1.75; }
+.best h4 { margin: 0 0 4px; font-size: 21px; color: #1d5c41; }
+.best p { margin: 0; font-weight: 700; }
+.best ol { margin: 8px 0; padding-left: 1.6em; }
+.best li { padding: 3px 0; }
+.best li::marker { font-weight: 800; color: #1d5c41; }
+.best li b { color: #1d5c41; font-weight: 900; }
+@media (max-width: 600px) { .best { padding: 12px 14px 14px; font-size: 17px; } }
+@media print { .best li { break-inside: avoid; } }
