@@ -19,6 +19,7 @@
     cardBtn.addEventListener('click', function () {
       var show = cardBtn.getAttribute('aria-pressed') !== 'true';
       cards.forEach(function (d) { d.open = show; });
+      if (show) document.querySelectorAll('details.answer').forEach(function (d) { d.open = true; }); // 答案區收合時也要看得到圖卡
     });
     cards.forEach(function (d) { d.addEventListener('toggle', syncCards); });
   }
