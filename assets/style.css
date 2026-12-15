@@ -387,8 +387,10 @@ details.answer > .inner { padding: 16px 14px 18px; }
 @media print { .cards { border: 0; } .cards > summary { display: none; } }
 
 /* ===== 最佳解答 ===== */
-.best { margin-top: 20px; background: #eaf6ef; border: 2px solid #2e7d5b; border-radius: 14px; padding: 14px 20px 16px; color: #14213d; font-size: 17.5px; line-height: 1.75; }
-.best h4 { margin: 0 0 4px; font-size: 21px; color: #1d5c41; }
+.best { margin-top: 12px; background: #eaf6ef; border: 2px solid #2e7d5b; border-radius: 14px; padding: 14px 20px 16px; color: #14213d; font-size: 17.5px; line-height: 1.75; }
+.best > summary { cursor: pointer; font-size: 21px; font-weight: 800; color: #1d5c41; }
+.best[open] > summary { margin-bottom: 4px; }
+.best > summary:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 3px; border-radius: 4px; }
 .best p { margin: 0; font-weight: 700; }
 .best ol { margin: 8px 0; padding-left: 1.6em; }
 .best li { padding: 3px 0; }

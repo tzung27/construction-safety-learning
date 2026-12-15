@@ -4,7 +4,7 @@
   document.querySelectorAll('[data-toggle-answers]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var mode = btn.getAttribute('data-toggle-answers') === 'open';
-      document.querySelectorAll('details.answer').forEach(function (d) { d.open = mode; });
+      document.querySelectorAll('details.answer, details.best').forEach(function (d) { d.open = mode; });
     });
   });
 
