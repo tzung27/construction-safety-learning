@@ -18,7 +18,7 @@
 
   // 列印前展開全部解析
   window.addEventListener('beforeprint', function () {
-    document.querySelectorAll('details.answer').forEach(function (d) { d.open = true; });
+    document.querySelectorAll('details').forEach(function (d) { d.open = true; });
   });
 
   // 目錄 scroll spy
