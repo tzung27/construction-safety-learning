@@ -8,6 +8,21 @@
     });
   });
 
+  // 圖卡全部顯示／隱藏（預設收合）
+  var cards = document.querySelectorAll('details.cards'), cardBtn = document.querySelector('[data-toggle-cards]');
+  function syncCards() {
+    var open = Array.prototype.every.call(cards, function (d) { return d.open; });
+    cardBtn.textContent = open ? '隱藏全部圖卡' : '顯示全部圖卡';
+    cardBtn.setAttribute('aria-pressed', open);
+  }
+  if (cardBtn) {
+    cardBtn.addEventListener('click', function () {
+      var show = cardBtn.getAttribute('aria-pressed') !== 'true';
+      cards.forEach(function (d) { d.open = show; });
+    });
+    cards.forEach(function (d) { d.addEventListener('toggle', syncCards); });
+  }
+
   // 列印按鈕：嵌入框架（線上發佈版）中無法列印，故隱藏
   var embedded = false;
   try { embedded = window.self !== window.top; } catch (e) { embedded = true; }

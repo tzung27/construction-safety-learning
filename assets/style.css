@@ -375,3 +375,13 @@ details.answer > .inner { padding: 16px 14px 18px; }
 .term-hint { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; }
 .term-hint span { text-decoration: underline dotted 2px #c98a00; text-underline-offset: 5px; }
 @media print { #term-tip, .term-hint { display: none !important; } .term { text-decoration: none; } }
+
+/* ===== 圖卡收合 ===== */
+.cards { border: 2px solid #b9d0f2; border-radius: 12px; background: #fff; }
+.cards > summary { cursor: pointer; padding: 11px 16px; font-weight: 800; font-size: 17px; color: #14213d; background: #e8f1ff; border-radius: 10px; }
+.cards > summary:hover { background: #d7e6fd; }
+.cards > summary:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
+.cards[open] > summary { border-radius: 10px 10px 0 0; }
+.cards > .info, .cards > .userfig { margin: 14px; }
+@media (max-width: 600px) { .cards > .info, .cards > .userfig { margin: 10px 8px; } }
+@media print { .cards { border: 0; } .cards > summary { display: none; } }
