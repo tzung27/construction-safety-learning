@@ -427,6 +427,12 @@ details.answer > .inner { padding: 16px 14px 18px; }
 .score span { font-weight: 700; font-size: 15px; }
 .score i { position: absolute; left: 0; bottom: 0; height: 8px; background: var(--safety); }
 .score-note { color: var(--ink-2); font-size: 14.5px; }
+.exam-tabs { max-width: 1320px; margin: 24px auto 0; padding: 0 20px; display: flex; gap: 8px; }
+.exam-tabs button { font: inherit; font-size: 18px; font-weight: 800; min-height: 48px; padding: 8px 28px; border: 2px solid var(--brand); border-radius: 12px; background: #fff; color: var(--brand); cursor: pointer; }
+.exam-tabs button[aria-selected="true"] { background: var(--brand); color: #fff; }
+.exam-tabs button:focus-visible { outline: 3px solid var(--safety); outline-offset: 2px; }
+.exam-tabs ~ .layout { padding-top: 16px; }
+.layout[hidden] { display: none; }
 .quiz { margin: 8px 0 18px; padding-left: 1.6em; }
 .quiz > li { padding: 10px 0 12px; border-top: 1px solid var(--line); }
 .quiz > li > p { margin: 0 0 8px; font-weight: 700; font-size: 16.5px; }

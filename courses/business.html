@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>企業概論｜期中考重點與解答</title>
+<title>企業概論｜期中考與期末考重點</title>
 <meta name="claude:search" content="企業概論期中考重點整理：效能與效率、企業社會責任措施、四大管理功能三題簡答，以及企業捐款省思的心得申論。每題附插圖圖卡、記憶口訣與最佳解答，另有可即時對答案的是非與選擇練習題。">
 <meta name="description" content="企業概論期中考重點：效能與效率、企業社會責任、管理功能與心得申論，附圖卡、口訣、最佳解答與練習題。">
 <link rel="stylesheet" href="../assets/style.css?v=12">
@@ -29,8 +29,8 @@
   <div class="inner">
     <div class="breadcrumb"><a href="../index.html">首頁</a> ／ 課程分頁</div>
     <h1>企業概論</h1>
-    <p class="en">Introduction to Business · 115 學年度第 1 學期期中考重點</p>
-    <p class="lead">依老師的期中考重點提示整理：三題簡答（3 選 2）和一題心得申論都有圖卡、口訣與最佳解答，最後附自編練習題。</p>
+    <p class="en">Introduction to Business · 115 學年度第 1 學期</p>
+    <p class="lead">分成期中考和期末考兩個分頁。期中考依老師的重點提示整理：三題簡答（3 選 2）和一題心得申論都有圖卡、口訣與最佳解答，最後附自編練習題。</p>
     <p class="term-hint">有<span>虛線底線</span>的詞附有註解：電腦把滑鼠移上去，手機點一下就會出現。</p>
     <div class="toolbar">
       <button class="btn primary" data-toggle-answers="open">展開全部內容</button>
@@ -40,7 +40,12 @@
   </div>
 </section>
 
-<div class="layout">
+<div class="exam-tabs" role="tablist" aria-label="考試">
+  <button type="button" role="tab" id="tab-mid" aria-controls="pane-mid" aria-selected="true">期中考</button>
+  <button type="button" role="tab" id="tab-final" aria-controls="pane-final" aria-selected="false" tabindex="-1">期末考</button>
+</div>
+
+<div class="layout" id="pane-mid" role="tabpanel" aria-labelledby="tab-mid">
   <aside class="toc"><h4>目錄</h4><a href="#biz0">考試題型與配分</a><a href="#biz1">簡答1</a><a href="#biz2">簡答2</a><a href="#biz3">簡答3</a><a href="#biz4">大地主年捐 6 億的省思</a><a href="#biz5">是非與選擇練習題</a></aside>
   <main>
 <article class="question" id="biz0"><div class="q-head"><span class="q-no">重點</span><h2>考試題型與配分</h2><div class="en">Midterm Exam Overview</div></div><div class="q-body"><div class="score-grid">
@@ -106,6 +111,13 @@
   </main>
 </div>
 
+<div class="layout" id="pane-final" role="tabpanel" aria-labelledby="tab-final" hidden>
+  <main>
+    <article class="question"><div class="q-head"><span class="q-no">期末考</span><h2>資料整理中</h2><div class="en">Final Exam</div></div>
+    <div class="q-body"><p>目前還沒有期末考的重點資料。拿到老師的期末考重點提示後，會照期中考的方式整理：題型配分、圖卡、口訣、最佳解答和練習題。</p></div></article>
+  </main>
+</div>
+
 <button class="to-top" aria-label="回到頂端">▲</button>
 
 <footer class="site-footer">
@@ -130,6 +142,23 @@
       });
     });
   });
+  // 期中考／期末考分頁：#final 開啟期末考，其餘開啟期中考
+  var tabs = [document.getElementById('tab-mid'), document.getElementById('tab-final')];
+  function show(i, push) {
+    tabs.forEach(function (t, k) {
+      var on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (push) history.replaceState(null, '', i ? '#final' : location.pathname);
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { show(k, true); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = 1 - k; show(n, true); tabs[n].focus(); }
+    });
+  });
+  function route() { show(location.hash === '#final' ? 1 : 0, false); }
+  window.addEventListener('hashchange', route); route();
   document.getElementById('qz-reset').addEventListener('click', function () { location.hash = 'biz5'; location.reload(); });
 })();
 </script>
