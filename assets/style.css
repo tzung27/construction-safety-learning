@@ -449,3 +449,24 @@ details.answer > .inner { padding: 16px 14px 18px; }
 .quiz-score b { color: var(--safety); }
 @media (max-width: 800px) { .score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .quiz-score { position: static; } }
+
+/* ===== 練習題詳解 ===== */
+.quiz-bar { position: sticky; top: 140px; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.quiz-bar .quiz-score { position: static; }
+.qz-all { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 16px; background: #fff; border: 2px solid var(--brand); border-radius: 99px; font-weight: 800; cursor: pointer; }
+.qz-all input { width: 20px; height: 20px; accent-color: var(--brand); }
+.quiz .why { display: none; margin: 12px 0 0; padding: 14px 16px; background: #f7f9fc; border: 1px solid #d5dde8; border-radius: 12px; color: var(--ink); font-size: 15.5px; }
+.quiz .answered .why, .reveal .quiz .why { display: block; }
+.quiz .why p { margin: 0 0 8px; line-height: 1.7; }
+.quiz .why .verdict { font-size: 16.5px; }
+.quiz .why .verdict b { color: #1d5c41; }
+.quiz .why .tip { margin: 8px 0 0; padding: 8px 12px; background: #fff4d1; border-radius: 8px; }
+.quiz .why .tip b { margin-right: 8px; color: var(--brand); }
+.qz-fig { display: block; width: 100%; max-width: 460px; height: auto; margin: 6px 0; font-family: var(--font); }
+.quiz .result { margin: 8px 0 0; font-weight: 800; }
+.quiz .right .result { color: #1d5c41; }
+.quiz .wrong .result { color: var(--warn); }
+.answered .opts .is-ans, .reveal .opts .is-ans { background: var(--ok-soft); border-color: var(--ok); color: #1d5c41; font-weight: 700; }
+.opts button.picked:not(.is-ans) { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+@media (max-width: 600px) { .quiz-bar { position: static; } }
+@media print { .quiz .why { display: block; } .qz-all, #qz-reset { display: none; } }
