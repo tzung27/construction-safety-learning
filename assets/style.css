@@ -419,3 +419,27 @@ details.answer > .inner { padding: 16px 14px 18px; }
 .sim-step figcaption, .sim-grid figcaption { text-align: center; font-size: 14.5px; color: var(--ink-2); margin-top: 6px; }
 @media (max-width: 800px) { .sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .nz-figs, .nz-cols { grid-template-columns: minmax(0, 1fr); } .nz-figs img { height: auto; } }
+
+/* ===== 企業概論：配分與練習題 ===== */
+.score-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.score { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 22px; }
+.score b { display: block; font-size: 32px; color: var(--brand); line-height: 1.1; }
+.score span { font-weight: 700; font-size: 15px; }
+.score i { position: absolute; left: 0; bottom: 0; height: 8px; background: var(--safety); }
+.score-note { color: var(--ink-2); font-size: 14.5px; }
+.quiz { margin: 8px 0 18px; padding-left: 1.6em; }
+.quiz > li { padding: 10px 0 12px; border-top: 1px solid var(--line); }
+.quiz > li > p { margin: 0 0 8px; font-weight: 700; font-size: 16.5px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts button { font: inherit; font-size: 15.5px; min-height: 44px; padding: 8px 14px; border: 1px solid #c7cfda; border-radius: 10px; background: #fff; cursor: pointer; text-align: left; }
+.opts button:hover { border-color: var(--brand-2); }
+.opts button:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
+.answered .opts button { cursor: default; }
+.opts button.correct { background: var(--ok-soft); border-color: var(--ok); color: #1d5c41; font-weight: 700; }
+.opts button.picked:not(.correct) { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.quiz .why { margin: 8px 0 0; font-size: 15px; color: var(--ink-2); }
+.quiz .right .why { color: #1d5c41; }
+.quiz-score { position: sticky; top: 140px; z-index: 5; display: inline-block; background: var(--brand); color: #fff; border-radius: 99px; padding: 6px 16px; font-size: 15px; }
+.quiz-score b { color: var(--safety); }
+@media (max-width: 800px) { .score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .quiz-score { position: static; } }
