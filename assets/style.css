@@ -838,6 +838,10 @@ tbody tr:nth-child(even) td { background: #f8f9fa; }
 .cal-list { display: none; list-style: none; margin: 14px 0 0; padding: 0; } .cal-list li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); } .cal-list b { flex: none; min-width: 5.2em; color: var(--brand); } .cal-list a { color: var(--brand-2); font-weight: 700; overflow-wrap: anywhere; } .cal-list .ok { color: var(--ink-2); text-decoration: line-through; }
 .cal-foot { margin-top: 14px; } .cal-foot p { margin: 0; font-size: 15px; color: var(--ink-2); }
 @media (max-width: 700px) { .cal { padding: 16px 12px; } .cal-day { min-height: 56px; padding: 2px; text-align: center; } .cal-num { width: 100%; min-width: 0; } .cal-day small { display: none; } .cal-ev { display: inline-block; width: 9px; height: 9px; margin: 2px; padding: 0; border-radius: 50%; font-size: 0; background: var(--brand-2); } .cal-ev.open { background: var(--ok); } .cal-ev.ok { background: #9aa5b1; } .cal-list { display: block; } .cal-foot .btn { width: 100%; } }
+.file-lock { margin: 0 0 4px; font-size: 15px; color: var(--ink-2); }
+.pw { width: min(400px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 6px; color: var(--ink); box-shadow: 0 16px 48px rgba(10,30,50,.3); } .pw::backdrop { background: rgba(10,30,50,.55); }
+.pw h2 { margin: 0 0 6px; font-size: 21px; color: var(--brand); } .pw p { margin: 0 0 14px; overflow-wrap: anywhere; } .pw label { display: grid; gap: 6px; font-weight: 700; }
+.pw input { font: inherit; font-size: 18px; min-height: 48px; padding: 0 12px; border: 1px solid #b9c3cf; border-radius: 4px; width: 100%; } .pw .pw-msg { min-height: 1.6em; margin: 8px 0; color: var(--warn); font-weight: 700; } .pw .file-act .btn { flex: 1; justify-content: center; min-height: 46px; }
 .file-list { list-style: none; margin: 0 0 8px; padding: 0; }
 .file-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .file-list li > div { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; } .file-list small { display: block; font-size: 14.5px; color: var(--ink-2); }

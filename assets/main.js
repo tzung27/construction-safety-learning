@@ -306,6 +306,54 @@
   document.addEventListener('keydown', function (e) { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); } });
   jump();
 
+  /* ---------- 加密檔案：輸入密碼後在瀏覽器內解密 ---------- */
+  var fileKey = null, TYPES = { pdf: 'application/pdf', mp3: 'audio/mpeg', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+  function getEnc(b) {
+    return fetch('../files/' + b.dataset.file + '.enc').then(function (r) { if (!r.ok) throw new Error('net'); return r.arrayBuffer(); });
+  }
+  function makeKey(pw, salt) {
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (k) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: 1000000 }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    });
+  }
+  function unlock(b, pw) {
+    return getEnc(b).then(function (buf) {
+      return (pw === undefined ? Promise.resolve(fileKey) : makeKey(pw, buf.slice(0, 16))).then(function (k) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(16, 28) }, k, buf.slice(28)).then(function (d) {
+          fileKey = k; return URL.createObjectURL(new Blob([d], { type: TYPES[b.dataset.file.split('.').pop()] }));
+        });
+      });
+    });
+  }
+  function useFile(b, url) {
+    if (b.dataset.act === 'play') {
+      var au = el('audio'); au.controls = true; au.src = url; au.setAttribute('aria-label', b.dataset.name);
+      b.closest('li').insertBefore(au, b.closest('.file-act')); b.remove(); au.play().catch(function () {}); return;
+    }
+    if (b.dataset.act === 'open') { if (!window.open(url, '_blank')) location.href = url; return; }
+    var a = el('a'); a.href = url; a.download = b.dataset.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }
+  if ($('[data-file]')) (function () {
+    var dlg = el('dialog', 'pw'), f = el('form'), h = el('h2', '', '請輸入密碼'), what = el('p'), la = el('label', '', '密碼'), inp = el('input'), msg = el('p', 'pw-msg'), act = el('div', 'file-act'), no = el('button', 'btn', '取消'), ok = el('button', 'btn primary', '確定'), cur;
+    inp.type = 'password'; inp.inputMode = 'numeric'; inp.autocomplete = 'off'; inp.required = true; msg.setAttribute('role', 'alert'); no.type = 'button'; h.id = 'pw-h'; dlg.setAttribute('aria-labelledby', 'pw-h');
+    la.appendChild(inp); act.appendChild(no); act.appendChild(ok); [h, what, la, msg, act].forEach(function (x) { f.appendChild(x); }); dlg.appendChild(f); document.body.appendChild(dlg);
+    function ask(b, text) { cur = b; what.textContent = b.dataset.name; inp.value = ''; msg.textContent = text || ''; if (!dlg.open) dlg.showModal(); inp.focus(); }
+    no.addEventListener('click', function () { dlg.close(); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var b = cur; ok.disabled = true; msg.textContent = '解密中…';
+      unlock(b, inp.value).then(function (u) { if (dlg.open) { dlg.close(); useFile(b, u); } }, function (x) {
+        msg.textContent = x.name === 'OperationError' ? '密碼不正確，請再試一次。' : '檔案讀取失敗，請檢查網路後再試。'; inp.select();
+      }).then(function () { ok.disabled = false; inp.focus(); });
+    });
+    $$('[data-file]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!fileKey) return ask(b);
+        unlock(b).then(function (u) { useFile(b, u); }, function () { ask(b, '檔案讀取失敗，請再試一次。'); });
+      });
+    });
+  })();
+
   /* ---------- 待辦事項頁與首頁提醒 ---------- */
   var TK = 'todo-checks';
   function day(d) { return Date.parse(new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' })) / 864e5; }
