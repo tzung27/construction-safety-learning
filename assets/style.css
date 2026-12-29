@@ -789,3 +789,13 @@ tbody tr:nth-child(even) td { background: #f8f9fa; }
   .best, .memo { padding: 14px 16px; } .stem { padding: 14px 16px; }
 }
 @media print { .site-footer { display: none; } }
+
+/* ===== 問答題併入章節列 ===== */
+.qa-intro { padding: 0; margin-bottom: 8px; }
+.qa-item h4 { margin: 0 0 8px; font-size: 19px; line-height: 1.5; color: var(--brand); }
+@media print {
+  body:not(.print-qa) #qa { display: none; }        /* 各章已有同樣的問答，整頁列印時不重複 */
+  .print-qa .question:not(#qa), .print-qa #qa > .q-head, .print-qa .qa-ch .pill { display: none !important; }
+  .print-qa .qa-ch > h3 { break-after: avoid; margin: 8px 0 4px; font-size: 14pt; }
+  .print-qa .qa-item h4 { font-size: 12pt; color: #000; margin: 0 0 4px; }
+}

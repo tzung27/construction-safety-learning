@@ -33,7 +33,7 @@
     });
     $$('details.cards, details.answer').forEach(function (d) { d.addEventListener('toggle', syncCards); });
   }
-  var qaBtn = $('#qa-toggle'), qaAns = $$('#pane-qa details.best');
+  var qaBtn = $('#qa-toggle'), qaAns = $$('#qa details.best');
   if (qaBtn) {
     var syncQa = function () {
       var hid = qaAns.every(function (d) { return !d.open; });
