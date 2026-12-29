@@ -488,7 +488,8 @@ details.answer > .inner { padding: 16px 14px 18px; }
 .qz-print { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 @media print {
   .qz-print { display: none; }
-  .print-quiz .course-hero, .print-quiz .exam-tabs, .print-quiz .question:not(#ih6), .print-quiz .q-head, .print-quiz .quiz-intro, .print-quiz .quiz-bar, .print-quiz #qz-reset, .print-quiz .result, .print-quiz .fill form { display: none !important; }
+  .print-quiz .course-hero, .print-quiz .exam-tabs, .print-quiz .question:not(#ih6):not(#en5), .print-quiz .q-head, .print-quiz .quiz-intro, .print-quiz .quiz-bar, .print-quiz #qz-reset, .print-quiz .result, .print-quiz .fill form { display: none !important; }
+  .print-quiz .stem { padding: 8px 12px; font-size: 11pt; break-inside: avoid; } .print-quiz .stem .help > summary { display: none; } .print-quiz .part { break-after: avoid; } .print-quiz:not(.print-key) .stem .help { display: none !important; } .print-key .quiz .why .tip { padding: 0; background: none; }
   .print-quiz .question, .print-quiz .q-body { border: 0; padding: 0; margin: 0; }
   .print-quiz .sheet-head { display: block; margin-bottom: 8px; border-bottom: 2px solid #000; }
   .print-quiz .sheet-head h2 { margin: 0; font-size: 18pt; }
