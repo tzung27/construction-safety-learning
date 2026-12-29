@@ -336,7 +336,7 @@
 
   /* ---------- 英文發音 ---------- */
   $$('[data-say]').forEach(function (b) {
-    if (!window.speechSynthesis) { b.hidden = true; return; }
+    if (!window.speechSynthesis) { if (!b.matches('.wd')) b.hidden = true; return; }
     b.addEventListener('click', function () {
       var u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = 'en-US'; u.rate = .9;
       speechSynthesis.cancel(); speechSynthesis.speak(u);
