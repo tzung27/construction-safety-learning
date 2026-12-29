@@ -41,7 +41,7 @@
   var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
   var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   function spy() {
-    var y = window.scrollY + 120, idx = -1;
+    var y = window.scrollY + 160, idx = -1;
     targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
     links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
     var top = document.querySelector('.to-top');

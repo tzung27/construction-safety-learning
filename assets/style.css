@@ -441,8 +441,6 @@ details.answer > .inner { padding: 16px 14px 18px; }
 .opts button:hover { border-color: var(--brand-2); }
 .opts button:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
 .answered .opts button { cursor: default; }
-.opts button.correct { background: var(--ok-soft); border-color: var(--ok); color: #1d5c41; font-weight: 700; }
-.opts button.picked:not(.correct) { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
 .quiz .why { margin: 8px 0 0; font-size: 15px; color: var(--ink-2); }
 .quiz .right .why { color: #1d5c41; }
 .quiz-score { position: sticky; top: 140px; z-index: 5; display: inline-block; background: var(--brand); color: #fff; border-radius: 99px; padding: 6px 16px; font-size: 15px; }
@@ -470,3 +468,17 @@ details.answer > .inner { padding: 16px 14px 18px; }
 .opts button.picked:not(.is-ans) { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
 @media (max-width: 600px) { .quiz-bar { position: static; } }
 @media print { .quiz .why { display: block; } .qz-all, #qz-reset { display: none; } }
+
+/* ===== 工業衛生概論 ===== */
+.ih-fig { margin: 12px 0 18px; }
+.ih-fig svg { display: block; width: 100%; max-width: 680px; height: auto; font-family: var(--font); }
+.ih-fig figcaption { margin-top: 6px; font-size: 14.5px; color: var(--ink-2); }
+.ih-q { margin-top: 26px; font-size: 17px; color: var(--ink); font-weight: 700; }
+.ih-q .label { font-size: 14px; color: var(--brand-2); }
+.sds { columns: 2; margin: 14px 0; padding-left: 2.6em; font-size: 16px; line-height: 1.9; }
+.quiz > li > p small { font-weight: 600; font-size: 13px; color: var(--ink-2); margin-left: 6px; }
+.fill input { font: inherit; font-size: 16px; min-height: 44px; width: 180px; padding: 6px 12px; border: 2px solid #c7cfda; border-radius: 10px; }
+.fill input:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
+.fill .right input { border-color: var(--ok); background: var(--ok-soft); }
+.fill .wrong input { border-color: var(--warn); background: var(--warn-soft); }
+@media (max-width: 600px) { .sds { columns: 1; } .ih-fig { overflow-x: auto; } .ih-fig svg { min-width: 520px; } }
