@@ -306,6 +306,14 @@
   document.addEventListener('keydown', function (e) { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); } });
   jump();
 
+  /* ---------- 複製設定值 ---------- */
+  $$('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = '已複製'; }, function () { b.textContent = '請長按複製'; });
+      setTimeout(function () { b.textContent = '複製'; }, 2000);
+    });
+  });
+
   /* ---------- 加密檔案：輸入密碼後在瀏覽器內解密 ---------- */
   var fileKey = null, TYPES = { pdf: 'application/pdf', mp3: 'audio/mpeg', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
   function getEnc(b) {

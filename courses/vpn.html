@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSL VPN 手機版安裝及設定說明</title>
+<meta name="claude:search" content="長榮大學 SSL VPN 手機版圖文教學：安裝 FortiClient VPN、設定、連線與關閉，含 Android 與 iPhone。">
+<meta name="description" content="手機安裝、設定、連線與關閉長榮大學 SSL VPN 的步驟。">
+<link rel="stylesheet" href="../assets/style.css?v=28">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2312304f'/%3E%3Cpath d='M8 24V10l8-4 8 4v14h-5v-7h-6v7z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="../index.html">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#12304f"/><path d="M8 24V10l8-4 8 4v14h-5v-7h-6v7z" fill="#fff"/></svg>
+      <div>營建工程安全學士學位學程<small>學習心得網站</small></div>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">首頁</a>
+      <a href="todo.html">待辦事項</a>
+      <a href="vpn.html" class="active">SSL VPN</a>
+      <a href="io-psychology.html">工業與組織心理學</a>
+      <a href="net-zero.html">淨零永續生活與實踐</a>
+      <a href="business.html">企業概論</a>
+      <a href="industrial-hygiene.html">工業衛生概論</a>
+    </nav>
+  </div>
+</header>
+
+<section class="course-hero">
+  <div class="inner">
+    <div class="breadcrumb"><a href="../index.html">首頁</a> ／ SSL VPN</div>
+    <h1>SSL VPN 手機版安裝及設定說明</h1>
+    <p class="en">在校外連回長榮大學校內網路</p>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="toc"><h4>步驟</h4><a href="#v0">設定值</a><a href="#v1">安裝設定</a><a href="#v2">連線</a><a href="#v3">關閉 VPN</a><a href="#v4">iPhone</a><a href="#v5">連不上</a></aside>
+  <main>
+    <article class="question" id="v0">
+      <div class="q-head"><span class="q-no">先看</span><h2>要填的設定值</h2></div>
+      <div class="q-body"><dl class="vpn-set"><div><dt>名稱</dt><dd>CJCU</dd><button type="button" class="btn" data-copy="CJCU" aria-label="複製名稱">複製</button></div><div><dt>VPN 類型</dt><dd>SSL VPN</dd><span></span></div><div><dt>伺服器</dt><dd>https://192.192.199.166</dd><button type="button" class="btn" data-copy="https://192.192.199.166" aria-label="複製伺服器">複製</button></div><div><dt>連接埠</dt><dd>443<small>通常已經填好</small></dd><span></span></div><div><dt>帳號</dt><dd>你的學號@mailst.cjcu.edu.tw<small>教職員使用 @mail.cjcu.edu.tw</small></dd><span></span></div><div><dt>密碼</dt><dd>學校帳號的密碼<small>每次連線時輸入</small></dd><span></span></div></dl><div class="callout tip"><b class="t">什麼時候要連？</b>在校外使用英文自學平台 WebEnglish 等校內資源時，先連上 VPN 再打開網站。用完要關閉，不然手機網路會變慢。</div></div>
+    </article>
+    <article class="question" id="v1">
+      <div class="q-head"><span class="q-no">Android</span><h2>安裝與設定（只要做一次）</h2></div>
+      <div class="q-body"><ol class="shots"><li><b class="h">安裝 FortiClient VPN</b><p>到 Play 商店搜尋「forticlient vpn」，選開發者是 Fortinet 的「FortiClient VPN」。</p><img src="../assets/vpn-install.webp" width="720" height="630" loading="lazy" alt="Play 商店搜尋結果中的 FortiClient VPN"></li><li><b class="h">打開 App</b><p>安裝完成後按「開啟」。第一次會出現說明和隱私政策，看過後按「I ACCEPT」。通知和背景執行的權限可以依需要允許。</p><img src="../assets/vpn-open.webp" width="720" height="355" loading="lazy" alt="安裝完成後的開啟按鈕"></li><li><b class="h">新增 VPN</b><p>名稱輸入 CJCU，類型選「SSL VPN」，按「創建」。</p><img src="../assets/vpn-type.webp" width="720" height="845" loading="lazy" alt="名稱填 CJCU 並選擇 SSL VPN"></li><li><b class="h">填伺服器</b><p>按「Servers」，輸入 https://192.192.199.166，按「確定」。端口維持 443。</p><img src="../assets/vpn-server.webp" width="610" height="430" loading="lazy" alt="服務器欄位填入 https://192.192.199.166"></li><li><b class="h">填帳號</b><p>按「用戶名」，輸入學校信箱，按「確定」。</p><img src="../assets/vpn-user.webp" width="660" height="370" loading="lazy" alt="用戶名欄位填入學校信箱"></li><li><b class="h">回到 VPN 清單</b><p>設定會自動儲存。按右上角選單，選「VPN」。</p><img src="../assets/vpn-menu.webp" width="535" height="875" loading="lazy" alt="右上角選單中的 VPN"></li></ol></div>
+    </article>
+    <article class="question" id="v2">
+      <div class="q-head"><span class="q-no">Android</span><h2>連線 VPN（每次使用前）</h2></div>
+      <div class="q-body"><ol class="shots"><li><b class="h">選 CJCU</b><p>打開 FortiClient VPN，按清單裡的「CJCU」，再按「連接」。</p><img src="../assets/vpn-tunnel.webp" width="720" height="570" loading="lazy" alt="VPN 隧道清單中的 CJCU"></li><li><b class="h">輸入密碼</b><p>輸入學校帳號的密碼，按「登陸」。</p><img src="../assets/vpn-login.webp" width="660" height="520" loading="lazy" alt="輸入密碼的登入視窗"></li><li><b class="h">確認連上</b><p>看到綠色勾勾和「SSL VPN」就是連線成功。接著打開 <a href="https://webenglish.cjcu.edu.tw/" target="_blank" rel="noopener">WebEnglish</a> 登入學習。</p><img src="../assets/vpn-connected.webp" width="720" height="910" loading="lazy" alt="連線成功，畫面出現綠色勾勾"></li></ol><div class="callout warn"><b class="t">出現「無效證書」時</b>這裡用 IP 位址連線，App 會跳出憑證警告。先確認伺服器是 192.192.199.166 再繼續；位址不同就按取消。有疑問請洽學校圖書資訊處。</div></div>
+    </article>
+    <article class="question" id="v3">
+      <div class="q-head"><span class="q-no">Android</span><h2>用完一定要關閉 VPN</h2></div>
+      <div class="q-body"><ol class="shots"><li><b class="h">回到 FortiClient VPN</b><p>從桌面打開 App，按紅色的「斷開」。</p><img src="../assets/vpn-close.webp" width="720" height="910" loading="lazy" alt="連線中畫面的紅色斷開按鈕"></li><li><b class="h">確認已關閉</b><p>中間的線變成灰色、按鈕變回藍色「連接」，就是已經關閉。</p><img src="../assets/vpn-closed.webp" width="720" height="750" loading="lazy" alt="已斷線，按鈕變回連接"></li></ol><div class="callout tip"><b class="t">為什麼要關？</b>連線期間，網路會經過學校，速度比較慢，也受校園網路規範管理。學校說明 VPN 只限公務使用，不要拿來做私人用途。</div></div>
+    </article>
+    <article class="question" id="v4">
+      <div class="q-head"><span class="q-no">iPhone</span><h2>iPhone 的設定方式</h2></div>
+      <div class="q-body"><ol class="steps"><li><b class="h">安裝</b>到 App Store 下載「FortiClient VPN」並打開。</li><li><b class="h">新增設定</b>按「select connection」，再按「Add Configuration」。</li><li><b class="h">填資料</b>Name 填 CJCU、Host 填 https://192.192.199.166、Port 填 443、User 填學校信箱。</li><li><b class="h">儲存</b>按右上角「Save」，再按「Done」。</li><li><b class="h">連線</b>打開「VPN」開關，輸入密碼後按「OK」。Status 顯示「Connected」就是成功。</li><li><b class="h">關閉</b>用完把「VPN」開關關掉。</li></ol><p class="todo-note">依學校 2020/08/28 的說明整理，新版 App 的畫面可能不同。</p></div>
+    </article>
+    <article class="question" id="v5">
+      <div class="q-head"><span class="q-no">檢查</span><h2>連不上時怎麼辦</h2></div>
+      <div class="q-body"><ul class="checks"><li><label><input type="checkbox"><span>手機本身可以上網</span></label></li><li><label><input type="checkbox"><span>類型選的是 SSL VPN，不是 IPsec</span></label></li><li><label><input type="checkbox"><span>伺服器是 https://192.192.199.166，沒有多空格</span></label></li><li><label><input type="checkbox"><span>帳號是完整信箱，學生結尾是 @mailst.cjcu.edu.tw</span></label></li><li><label><input type="checkbox"><span>密碼大小寫正確</span></label></li></ul><p>都確認過還是不行，請看學校的 <a href="https://dweb.cjcu.edu.tw/center/article/3371" target="_blank" rel="noopener">SSL VPN 遠端連線服務</a> 頁面，或洽圖書資訊處。</p></div>
+    </article>
+  </main>
+</div>
+
+<button class="to-top" aria-label="回到頂端">▲</button>
+
+<footer class="site-footer">
+  <div class="foot">
+    <div class="foot-id"><b>營建工程安全學士學位學程</b><span>學習心得網站</span><p>本站為個人學習整理，非學校或系所官方網站，內容僅供課業複習參考。</p></div>
+    <nav aria-label="課程"><h2>課程專區</h2><a href="io-psychology.html">工業與組織心理學</a><a href="industrial-hygiene.html">工業衛生概論</a><a href="business.html">企業概論</a><a href="net-zero.html">淨零永續生活與實踐</a></nav>
+    <nav aria-label="網站"><h2>網站功能</h2><a href="todo.html">待辦事項</a><a href="vpn.html">SSL VPN 設定</a><a href="../index.html">首頁</a><a href="../index.html#features">學習方式</a><button type="button" data-open-search>搜尋內容</button></nav>
+  </div>
+</footer>
+
+<script src="../assets/main.js?v=28"></script>
+
+</body>
+</html>
