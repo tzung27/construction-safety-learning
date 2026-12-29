@@ -326,6 +326,7 @@
         t.classList.toggle('finished', all); if (!all) open++;
         var tag = $('.todo-left', t); if (all) { tag.textContent = '已完成'; tag.className = 'todo-left done'; } else badge(tag, t.dataset.due);
       });
+      cal();
       sum.textContent = open ? '還有 ' + open + ' 件要完成，依期限由近到遠排列。' : '全部完成了！';
     }
     $$('.todo .checks input').forEach(function (b) {
@@ -333,6 +334,7 @@
       b.addEventListener('change', function () { saved[b.dataset.k] = b.checked; store(TK, saved); draw(); });
     });
     function list() {
+      cal();
       ul.textContent = '';
       mine.slice().sort(function (a, b) { return (a.d || '9') < (b.d || '9') ? -1 : 1; }).forEach(function (m) {
         var li = el('li'), la = el('label'), c = el('input'), s = el('span', '', m.t), g = el('span'), x = el('button', 'todo-del', '刪除');
@@ -347,6 +349,40 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault(); var t = form.t.value.trim(); if (!t) return;
       mine.push({ t: t, d: form.d.value }); store('todo-mine', mine); form.reset(); list(); form.t.focus();
+    });
+    var cur = new Date(day(Date.now()) * 864e5), y = cur.getUTCFullYear(), m0 = cur.getUTCMonth(); // 行事曆
+    function key(d) { return d.toISOString().slice(0, 10); }
+    function cal() {
+      var grid = $('.cal-grid'), ol = $('.cal-list'), now = key(new Date(day(Date.now()) * 864e5)), ev = [];
+      if (!grid) return;
+      todos.forEach(function (t) {
+        if (t.dataset.due) ev.push({ d: key(new Date(day(t.dataset.due) * 864e5)), t: clean($('h2', t).textContent), h: '#' + t.id, ok: t.classList.contains('finished'), c: /考/.test($('.q-no', t).textContent) ? ' exam' : '' });
+      });
+      mine.forEach(function (x) { if (x.d) ev.push({ d: x.d, t: x.t, h: '#mine', ok: x.ok, c: '' }); });
+      function link(e, cls) { var a = el('a', cls + (e.ok ? ' ok' : ''), e.t); a.href = e.h; if (e.ok) a.setAttribute('aria-label', e.t + '（已完成）'); return a; }
+      var first = new Date(Date.UTC(y, m0, 1)), days = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate(), n = Math.ceil((first.getUTCDay() + days) / 7) * 7;
+      $('#cal-h').textContent = y + ' 年 ' + (m0 + 1) + ' 月'; grid.textContent = ''; ol.textContent = '';
+      for (var i = 0; i < n; i++) {
+        var d = new Date(Date.UTC(y, m0, 1 - first.getUTCDay() + i)), k = key(d), c = el('div', 'cal-day' + (d.getUTCMonth() !== m0 ? ' out' : '') + (k === now ? ' today' : '')), b = el('button', 'cal-num', String(d.getUTCDate()));
+        b.type = 'button'; b.dataset.day = k; b.setAttribute('aria-label', (d.getUTCMonth() + 1) + ' 月 ' + d.getUTCDate() + ' 日' + (k === now ? '（今天）' : '') + '，新增事項'); c.appendChild(b);
+        if (k.slice(5) === '01-01') c.appendChild(el('small', '', '元旦'));
+        ev.filter(function (e) { return e.d === k; }).forEach(function (e) {
+          c.appendChild(link(e, 'cal-ev' + e.c));
+          var li = el('li'); li.appendChild(el('b', '', (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + '日一二三四五六'[d.getUTCDay()] + '）')); li.appendChild(link(e, '')); ol.appendChild(li);
+        });
+        grid.appendChild(c);
+      }
+      if (!ol.children.length) ol.appendChild(el('li', '', '這個月沒有事項。'));
+    }
+    $$('[data-cal]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var s = +b.dataset.cal, d = s ? new Date(Date.UTC(y, m0 + s, 1)) : new Date(day(Date.now()) * 864e5);
+        y = d.getUTCFullYear(); m0 = d.getUTCMonth(); cal();
+      });
+    });
+    if ($('.cal-grid')) $('.cal-grid').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-day]'); if (!b) return;
+      form.d.value = b.dataset.day; form.scrollIntoView({ block: 'center' }); form.t.focus({ preventScroll: true });
     });
     draw(); list();
   })();
