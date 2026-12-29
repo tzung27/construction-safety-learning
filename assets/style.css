@@ -824,4 +824,8 @@ tbody tr:nth-child(even) td { background: #f8f9fa; }
 .soon-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
 .soon-list a { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); text-decoration: none; }
 .soon-list a:hover { border-color: var(--brand-2); } .soon-list b { font-size: 17px; color: var(--brand); } .soon-list small { font-size: 14.5px; color: var(--ink-2); }
-@media (max-width: 600px) { .todo-facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } .soon { padding: 18px 0 20px; } .soon-list { gap: 10px; } .soon-list a { padding: 12px 14px; gap: 4px; } }
+.file-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.file-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.file-list li > div { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; } .file-list small { display: block; font-size: 14.5px; color: var(--ink-2); }
+.file-list audio { flex: 1 1 260px; max-width: 420px; height: 44px; } .file-act { display: flex; gap: 8px; } .file-act .btn { display: inline-flex; align-items: center; text-decoration: none; padding: 0 18px; }
+@media (max-width: 600px) { .file-act { width: 100%; } .file-act .btn { flex: 1; justify-content: center; } .todo-facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } .soon { padding: 18px 0 20px; } .soon-list { gap: 10px; } .soon-list a { padding: 12px 14px; gap: 4px; } }
