@@ -343,6 +343,17 @@
     });
   });
 
+  /* ---------- 單獨的音標：播放音檔 ---------- */
+  var snd;
+  $$('[data-snd]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      if (snd) snd.pause();
+      snd = new Audio('../assets/sound/' + b.dataset.snd + '.wav');
+      snd.play().then(function () { b.textContent = '發音'; }, function (e) { if (e.name !== 'AbortError') b.textContent = '再按一次'; });
+    });
+  });
+
   /* ---------- 複製設定值 ---------- */
   $$('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
