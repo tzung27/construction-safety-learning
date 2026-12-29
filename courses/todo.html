@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>待辦事項｜考試與作業期限</title>
+<meta name="claude:search" content="考試與作業的待辦清單：依期限排列，顯示剩餘天數，可逐項勾選進度，也能自行新增項目。">
+<meta name="description" content="考試與作業期限、繳交方式與可勾選的準備步驟。">
+<link rel="stylesheet" href="../assets/style.css?v=21">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2312304f'/%3E%3Cpath d='M8 24V10l8-4 8 4v14h-5v-7h-6v7z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="../index.html">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#12304f"/><path d="M8 24V10l8-4 8 4v14h-5v-7h-6v7z" fill="#fff"/></svg>
+      <div>營建工程安全學士學位學程<small>學習心得網站</small></div>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">首頁</a>
+      <a href="todo.html" class="active">待辦事項</a>
+      <a href="io-psychology.html">工業與組織心理學</a>
+      <a href="net-zero.html">淨零永續生活與實踐</a>
+      <a href="business.html">企業概論</a>
+      <a href="industrial-hygiene.html">工業衛生概論</a>
+    </nav>
+  </div>
+</header>
+
+<section class="course-hero">
+  <div class="inner">
+    <div class="breadcrumb"><a href="../index.html">首頁</a> ／ 待辦事項</div>
+    <h1>待辦事項</h1>
+    <p class="en">考試與作業期限</p>
+    <p class="todo-sum" role="status"></p>
+  </div>
+</section>
+
+<div class="layout">
+  <main>
+    <div id="todo-list">
+    <article class="question todo" id="hygiene" data-due="2026-12-30T23:59:59+08:00">
+      <div class="q-head"><span class="q-no">期末考</span><h2>工業衛生概論期末考</h2><p class="todo-when"><b>12/30（三）上課時間</b><span class="todo-left"></span></p></div>
+      <div class="q-body"><dl class="todo-facts"><div><dt>地點</dt><dd>課堂應考，請準時</dd></div><div><dt>範圍</dt><dd>職業安全衛生管理系統、壓力與疲勞、噪音與振動、人因工程、危害性化學品管理</dd></div><div><dt>題型</dt><dd>選擇、填充、問答</dd></div><div><dt>限制</dt><dd>不能攜帶筆記；不接受不可抗力以外的補考理由</dd></div></dl><h3 class="part">要做的事</h3><ul class="checks"><li><label><input type="checkbox" data-k="hygiene-1"><span>查課表，確認考試時間和教室</span></label></li><li><label><input type="checkbox" data-k="hygiene-2"><span>背熟<a href="industrial-hygiene.html#ih0">必背數字</a></span></label></li><li><label><input type="checkbox" data-k="hygiene-3"><span>做完<a href="industrial-hygiene.html#ih6">練習題</a>，再刷錯題本</span></label></li><li><label><input type="checkbox" data-k="hygiene-4"><span>看過<a href="industrial-hygiene.html#qa">問答題</a> 11 題</span></label></li><li><label><input type="checkbox" data-k="hygiene-5"><span>準備文具與學生證</span></label></li></ul></div>
+    </article>
+    <article class="question todo" id="english" data-due="2026-12-30T23:59:00+08:00">
+      <div class="q-head"><span class="q-no">線上期末考</span><h2>英文 I 期末考（筆試）</h2><p class="todo-when"><b>12/30（三）12:00～23:59</b><span class="todo-left"></span></p></div>
+      <div class="q-body"><dl class="todo-facts"><div><dt>地點</dt><dd><a href="https://tronclass.cjcu.edu.tw/" target="_blank" rel="noopener">TronClass（iLearning）</a> → 英文 I → 線上測驗 → 期末考(筆試)</dd></div><div><dt>題數</dt><dd>16 題</dd></div><div><dt>次數</dt><dd>只能作答 1 次</dd></div></dl><div class="callout warn"><b class="t">同一天有兩場考試</b>只有一次作答機會，建議先考完工業衛生概論，再找完整的時間作答，不要拖到 23:59 前才開始。</div><h3 class="part">要做的事</h3><ul class="checks"><li><label><input type="checkbox" data-k="english-1"><span>先登入 TronClass，確認帳號密碼正常</span></label></li><li><label><input type="checkbox" data-k="english-2"><span>複習上課單元</span></label></li><li><label><input type="checkbox" data-k="english-3"><span>12:00 開放後進入測驗，用穩定的網路作答</span></label></li><li><label><input type="checkbox" data-k="english-4"><span>交卷後回到列表，確認狀態不是「未繳」</span></label></li></ul></div>
+    </article>
+    <article class="question todo" id="language" data-due="2026-12-31T23:59:59+08:00">
+      <div class="q-head"><span class="q-no">繳交紙本</span><h2>英語 100 自學紀錄</h2><p class="todo-when"><b>建議 12/31（四）前送件</b><span class="todo-left"></span></p></div>
+      <div class="q-body"><dl class="todo-facts"><div><dt>期間</dt><dd>115-1 第 16 週：2026/12/28（一）～2027/1/3（日）。1/1 放假、1/2～1/3 是週末，實際能送件的只到 12/31</dd></div><div><dt>地點</dt><dd>行政大樓 3 樓 A10321 語文教育中心</dd></div><div><dt>電話</dt><dd><a href="tel:+88662785123">(06) 278-5123</a> 分機 5051，可問收件時間或列印格式</dd></div><div><dt>怎麼說</dt><dd>「我要交 115-1 英語 100 自學類學習紀錄，請幫我複查點數。」</dd></div></dl><div class="callout warn"><b class="t">列印前先檢查</b>只有「學習總時數」的報表看不到學習日期和每次時長，可能無法複查。請另外印出有明細的學習紀錄，或先打電話問清楚。</div><h3 class="part">要做的事</h3><ul class="checks"><li><label><input type="checkbox" data-k="language-1"><span>打電話確認收件時間和列印格式</span></label></li><li><label><input type="checkbox" data-k="language-2"><span>列印學習紀錄，確認看得到姓名或學號、學習日期和每次時長</span></label></li><li><label><input type="checkbox" data-k="language-3"><span>把紙本送到櫃檯</span></label></li><li><label><input type="checkbox" data-k="language-4"><span>請櫃檯複查點數，並記下結果</span></label></li></ul></div>
+    </article>
+    <article class="question todo" id="business" data-due="2027-01-11T12:00:00+08:00">
+      <div class="q-head"><span class="q-no">加分作業</span><h2>企業概論第 17、18 週自我學習</h2><p class="todo-when"><b>2027/1/11（一）中午 12:00 前</b><span class="todo-left"></span></p></div>
+      <div class="q-body"><dl class="todo-facts"><div><dt>題目</dt><dd>了解課程中「黑字倒閉」的危機，以個案說明你有何心得</dd></div><div><dt>繳交</dt><dd>Email 寄到老師在作業公告中指定的信箱</dd></div></dl><h3 class="part">要做的事</h3><ul class="checks"><li><label><input type="checkbox" data-k="business-1"><span>檢查心得內容，改成自己的話</span></label></li><li><label><input type="checkbox" data-k="business-2"><span>在檔案或信件寫上班級、學號和姓名</span></label></li><li><label><input type="checkbox" data-k="business-3"><span>寄出 Email 並附上檔案</span></label></li><li><label><input type="checkbox" data-k="business-4"><span>到「寄件備份」確認附件有寄出</span></label></li></ul></div>
+    </article>
+    <article class="question todo" id="swartz" data-due="">
+      <div class="q-head"><span class="q-no">語音作業</span><h2>亞倫史瓦茲與資訊自由</h2><p class="todo-when"><b>期限請到 TronClass 確認</b><span class="todo-left"></span></p></div>
+      <div class="q-body"><dl class="todo-facts"><div><dt>題目</dt><dd>有人認為他是「資訊自由的殉道者」，也有人認為是「違法行為的英雄化」。你的想法如何？為什麼？</dd></div><div><dt>依據</dt><dd>自主學習 I 影片欣賞的內容</dd></div><div><dt>繳交</dt><dd>錄製 1 分鐘左右的語音檔並上傳</dd></div></dl><details class="help todo-draft"><summary>看我的想法（錄音稿）</summary><p>我認同亞倫史瓦茲追求知識開放的理念，也對他大量下載學術文章的做法有所保留。想像一下，兩個學生想研究同一個問題，卻只有一個人的學校付得起資料庫訂閱費。光是能不能看到論文，就可能影響他們的學習機會。</p><p>同時，大量下載可能影響其他人使用資料庫，存取規範有它的作用。當時，資料庫方面已經和他達成民事和解，聯邦檢方仍繼續追訴。我認為，司法回應的力道也應該衡量實際造成的影響。</p><p>比起用「殉道者」或「英雄」來定義他，我更想問，公共資金支持的研究，能不能透過開放授權，讓更多人讀得到？</p></details><h3 class="part">要做的事</h3><ul class="checks"><li><label><input type="checkbox" data-k="swartz-1"><span>到 TronClass 確認繳交期限</span></label></li><li><label><input type="checkbox" data-k="swartz-2"><span>用自己的聲音錄音，長度控制在 1 分鐘左右</span></label></li><li><label><input type="checkbox" data-k="swartz-3"><span>聽一次，確認聲音清楚</span></label></li><li><label><input type="checkbox" data-k="swartz-4"><span>上傳語音檔，並確認上傳成功</span></label></li></ul></div>
+    </article>
+    </div>
+    <article class="question" id="mine">
+      <div class="q-head"><span class="q-no">自訂</span><h2>我新增的項目</h2></div>
+      <div class="q-body"><form id="todo-form"><label>事項<input name="t" required maxlength="80" autocomplete="off"></label><label>期限<input name="d" type="date"></label><button class="btn primary">新增</button></form><ul class="checks" id="todo-mine"></ul>
+      <p class="todo-note">勾選和新增的項目只存在這台裝置，手機和電腦不會同步，別人也看不到。</p></div>
+    </article>
+  </main>
+</div>
+
+<button class="to-top" aria-label="回到頂端">▲</button>
+
+<footer class="site-footer">
+  <div class="foot">
+    <div class="foot-id"><b>營建工程安全學士學位學程</b><span>學習心得網站</span><p>本站為個人學習整理，非學校或系所官方網站，內容僅供課業複習參考。</p></div>
+    <nav aria-label="課程"><h2>課程專區</h2><a href="io-psychology.html">工業與組織心理學</a><a href="industrial-hygiene.html">工業衛生概論</a><a href="business.html">企業概論</a><a href="net-zero.html">淨零永續生活與實踐</a></nav>
+    <nav aria-label="網站"><h2>網站功能</h2><a href="todo.html">待辦事項</a><a href="../index.html">首頁</a><a href="../index.html#features">學習方式</a><button type="button" data-open-search>搜尋內容</button></nav>
+  </div>
+</footer>
+
+<script src="../assets/main.js?v=21"></script>
+
+</body>
+</html>

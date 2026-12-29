@@ -306,6 +306,62 @@
   document.addEventListener('keydown', function (e) { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); } });
   jump();
 
+  /* ---------- 待辦事項頁與首頁提醒 ---------- */
+  var TK = 'todo-checks';
+  function day(d) { return Date.parse(new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' })) / 864e5; }
+  function left(due) { // 以臺灣日期計算剩餘天數
+    if (!due) return ['', 'none'];
+    if (new Date(due) < Date.now()) return ['已過期', 'past'];
+    var n = Math.round(day(due) - day(Date.now()));
+    return [n === 0 ? '今天' : n === 1 ? '明天' : '剩 ' + n + ' 天', n <= 1 ? 'now' : n <= 7 ? 'near' : 'far'];
+  }
+  function badge(node, due) { var x = left(due); node.textContent = x[0]; node.className = 'todo-left ' + x[1]; }
+  var todos = $$('.todo');
+  if (todos.length) (function () {
+    var saved = store(TK) || {}, sum = $('.todo-sum'), ul = $('#todo-mine'), form = $('#todo-form'), mine = store('todo-mine') || [];
+    function draw() {
+      var open = 0;
+      todos.forEach(function (t) {
+        var b = $$('.checks input', t), n = b.filter(function (x) { return x.checked; }).length, all = n === b.length;
+        t.classList.toggle('finished', all); if (!all) open++;
+        var tag = $('.todo-left', t); if (all) { tag.textContent = '已完成'; tag.className = 'todo-left done'; } else badge(tag, t.dataset.due);
+      });
+      sum.textContent = open ? '還有 ' + open + ' 件要完成，依期限由近到遠排列。' : '全部完成了！';
+    }
+    $$('.todo .checks input').forEach(function (b) {
+      b.checked = !!saved[b.dataset.k];
+      b.addEventListener('change', function () { saved[b.dataset.k] = b.checked; store(TK, saved); draw(); });
+    });
+    function list() {
+      ul.textContent = '';
+      mine.slice().sort(function (a, b) { return (a.d || '9') < (b.d || '9') ? -1 : 1; }).forEach(function (m) {
+        var li = el('li'), la = el('label'), c = el('input'), s = el('span', '', m.t), g = el('span'), x = el('button', 'todo-del', '刪除');
+        c.type = 'checkbox'; c.checked = !!m.ok; x.type = 'button'; x.setAttribute('aria-label', '刪除 ' + m.t);
+        la.appendChild(c); la.appendChild(s); li.appendChild(la);
+        if (m.d) { s.textContent += '（' + m.d.slice(5).replace('-', '/') + '）'; if (!m.ok) { badge(g, m.d + 'T23:59:59+08:00'); li.appendChild(g); } }
+        li.appendChild(x); ul.appendChild(li);
+        c.addEventListener('change', function () { m.ok = c.checked; store('todo-mine', mine); list(); });
+        x.addEventListener('click', function () { mine.splice(mine.indexOf(m), 1); store('todo-mine', mine); list(); });
+      });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); var t = form.t.value.trim(); if (!t) return;
+      mine.push({ t: t, d: form.d.value }); store('todo-mine', mine); form.reset(); list(); form.t.focus();
+    });
+    draw(); list();
+  })();
+  var soon = $('#soon');
+  if (soon) fetch('courses/todo.html').then(function (r) { return r.text(); }).then(function (h) {
+    var saved = store(TK) || {}, box = $('.soon-list', soon);
+    $$('.todo[data-due]', new DOMParser().parseFromString(h, 'text/html')).filter(function (t) {
+      return t.dataset.due && new Date(t.dataset.due) > Date.now() && !$$('.checks input', t).every(function (b) { return saved[b.dataset.k]; });
+    }).slice(0, 4).forEach(function (t) {
+      var a = el('a'), g = el('span'); a.href = 'courses/todo.html#' + t.id; badge(g, t.dataset.due);
+      a.appendChild(g); a.appendChild(el('b', '', clean($('h2', t).textContent))); a.appendChild(el('small', '', $('.todo-when b', t).textContent)); box.appendChild(a);
+    });
+    soon.hidden = !box.children.length;
+  }).catch(function () {});
+
   /* ---------- 回到頂端 ---------- */
   var topBtn = $('.to-top');
   function onScroll() { if (topBtn) topBtn.classList.toggle('show', window.scrollY > 600); pagers.forEach(function (P) { P.spy(); }); }
