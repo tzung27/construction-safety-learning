@@ -1,60 +1,313 @@
 // 營建工程安全學士學位學程｜學習心得網站 共用腳本
 (function () {
-  // 解析全部展開／收合
-  document.querySelectorAll('[data-toggle-answers]').forEach(function (btn) {
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function clean(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function store(k, v) { // 瀏覽器不允許儲存時，功能照常，只是不記住
+    try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; }
+  }
+  function center(box, item) { if (box && item) box.scrollLeft += item.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - item.offsetWidth) / 2; }
+
+  /* ---------- 導覽列：讓目前課程出現在畫面內 ---------- */
+  var siteNav = $('.site-nav');
+
+  /* ---------- 答案、圖卡、列印按鈕 ---------- */
+  $$('[data-toggle-answers]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var mode = btn.getAttribute('data-toggle-answers') === 'open';
-      document.querySelectorAll('details.answer, details.best').forEach(function (d) { d.open = mode; });
+      var open = btn.getAttribute('data-toggle-answers') === 'open';
+      $$('details.answer, details.best').forEach(function (d) { d.open = open; });
     });
   });
-
-  // 圖卡全部顯示／隱藏（預設隨答案區一起展開）
-  var cards = document.querySelectorAll('details.cards'), cardBtn = document.querySelector('[data-toggle-cards]');
-  function syncCards() {
-    var open = Array.prototype.every.call(cards, function (d) { return d.open && d.closest('details.answer').open; }); // 看得到才算顯示
-    cardBtn.textContent = open ? '隱藏全部圖卡' : '顯示全部圖卡';
-    cardBtn.setAttribute('aria-pressed', open);
-  }
+  var cards = $$('details.cards'), cardBtn = $('[data-toggle-cards]');
   if (cardBtn) {
+    var syncCards = function () {
+      var open = cards.every(function (d) { return d.open && d.closest('details.answer').open; });
+      cardBtn.textContent = open ? '隱藏全部圖卡' : '顯示全部圖卡';
+      cardBtn.setAttribute('aria-pressed', open);
+    };
     cardBtn.addEventListener('click', function () {
       var show = cardBtn.getAttribute('aria-pressed') !== 'true';
       cards.forEach(function (d) { d.open = show; });
-      if (show) document.querySelectorAll('details.answer').forEach(function (d) { d.open = true; }); // 答案區收合時也要看得到圖卡
+      if (show) $$('details.answer').forEach(function (d) { d.open = true; });
     });
-    document.querySelectorAll('details.cards, details.answer').forEach(function (d) { d.addEventListener('toggle', syncCards); });
+    $$('details.cards, details.answer').forEach(function (d) { d.addEventListener('toggle', syncCards); });
+  }
+  var qaBtn = $('#qa-toggle'), qaAns = $$('#pane-qa details.best');
+  if (qaBtn) {
+    var syncQa = function () {
+      var hid = qaAns.every(function (d) { return !d.open; });
+      qaBtn.textContent = hid ? '顯示所有解答' : '隱藏所有解答'; qaBtn.setAttribute('aria-pressed', hid);
+    };
+    qaBtn.addEventListener('click', function () { var open = qaBtn.getAttribute('aria-pressed') === 'true'; qaAns.forEach(function (d) { d.open = open; }); });
+    qaAns.forEach(function (d) { d.addEventListener('toggle', syncQa); });
   }
 
-  // 列印按鈕：嵌入框架（線上發佈版）中無法列印，故隱藏
   var embedded = false;
   try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
-  document.querySelectorAll('[data-print]').forEach(function (btn) {
+  $$('[data-print]').forEach(function (btn) {
     if (embedded) { btn.style.display = 'none'; return; }
     btn.addEventListener('click', function () { window.print(); });
   });
-
-  // 列印前展開全部解析
-  window.addEventListener('beforeprint', function () {
-    document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+  $$('[data-sheet]').forEach(function (b) { // 只印練習題或問答題
+    b.addEventListener('click', function () {
+      var c = document.body.classList;
+      c.add(b.dataset.of === 'qa' ? 'print-qa' : 'print-quiz'); c.toggle('print-key', b.dataset.sheet === 'key');
+      window.print();
+    });
+  });
+  var opened = [];
+  window.addEventListener('beforeprint', function () { // 列印時展開，印完恢復原狀
+    opened = $$('details').filter(function (d) { return !d.open; });
+    opened.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    opened.forEach(function (d) { d.open = false; }); opened = [];
+    document.body.classList.remove('print-quiz', 'print-qa', 'print-key');
   });
 
-  // 目錄 scroll spy
-  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
-  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-  function spy() {
-    var y = window.scrollY + 160, idx = -1;
-    targets.forEach(function (t, i) { if (t && t.offsetParent && t.offsetTop <= y) idx = i; });
-    links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
-    var top = document.querySelector('.to-top');
-    if (top) top.classList.toggle('show', window.scrollY > 600);
-  }
-  if (links.length) { window.addEventListener('scroll', spy, { passive: true }); spy(); }
+  /* ---------- 手機表格：每列變成一張卡片 ---------- */
+  $$('.table-wrap table').forEach(function (t) {
+    var heads = $$('thead th', t).map(function (h) { return clean(h.textContent); });
+    if (heads.length < 2) return;
+    t.classList.add('stack');
+    if (heads.length > 2) $$('tbody tr', t).forEach(function (r) { $$('td', r).forEach(function (c, i) { if (i) c.setAttribute('data-l', heads[i]); }); });
+  });
 
-  // 回到頂端
-  var topBtn = document.querySelector('.to-top');
-  if (topBtn) {
-    topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    window.addEventListener('scroll', function () {
-      topBtn.classList.toggle('show', window.scrollY > 600);
-    }, { passive: true });
+  /* ---------- 一次顯示一章 ---------- */
+  var pagers = [];
+  $$('.layout').forEach(function (L) {
+    var toc = $('.toc', L), main = $('main', L); if (!toc) return;
+    var links = $$('a[href^="#"]', toc), secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    if (secs.length < 2 || secs.indexOf(null) >= 0) return;
+    var all = el('button', 'toc-all', '全部'); all.type = 'button'; all.title = '一次顯示所有章節'; toc.appendChild(all);
+    var foot = el('nav', 'pager'), prev = el('a', 'pager-prev'), next = el('a', 'pager-next');
+    foot.setAttribute('aria-label', '章節切換'); foot.appendChild(prev); foot.appendChild(next); main.appendChild(foot);
+    var P = { L: L, secs: secs, cur: 0, all: false };
+    function mark(i) {
+      links.forEach(function (a, k) { var on = k === i; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      center(toc, links[i]);
+    }
+    P.show = function (i) {
+      P.cur = i;
+      secs.forEach(function (s, k) { s.classList.toggle('pg-off', !P.all && k !== i); });
+      all.setAttribute('aria-pressed', P.all); all.classList.toggle('active', P.all);
+      foot.hidden = P.all;
+      [[prev, i - 1, '← 上一章'], [next, i + 1, '下一章 →']].forEach(function (x) {
+        var a = x[0], s = secs[x[1]]; a.style.visibility = s ? '' : 'hidden';
+        if (!s) { a.removeAttribute('href'); return; }
+        a.href = '#' + s.id; a.textContent = ''; a.appendChild(el('small', '', x[2])); a.appendChild(el('b', '', links[x[1]].textContent));
+      });
+      mark(i);
+    };
+    P.spy = function () {
+      if (!P.all || L.hidden) return;
+      var i = 0; secs.forEach(function (s, k) { if (s.getBoundingClientRect().top <= 160) i = k; });
+      if (i !== P.cur) { P.cur = i; mark(i); }
+    };
+    links.concat([prev, next]).forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var h = a.getAttribute('href'); if (!h || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault(); if (location.hash !== h) history.pushState(null, '', h); route(true);
+      });
+    });
+    all.addEventListener('click', function () { P.all = !P.all; P.show(P.cur); secs[P.cur].scrollIntoView({ behavior: 'instant' }); });
+    P.show(0); pagers.push(P);
+  });
+
+  /* ---------- 期中考／期末考、重點／問答題分頁 ---------- */
+  var tabs = $$('.exam-tabs [role="tab"]');
+  function pane(t) { return document.getElementById(t.getAttribute('aria-controls')); }
+  function pick(i) {
+    tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; pane(t).hidden = !on; });
+    pagers.forEach(function (P) { if (!P.L.hidden) P.show(P.cur); }); // 顯示後才量得到目錄位置
   }
+  tabs.forEach(function (t, k) {
+    function go(i) { history.pushState(null, '', tabs[i].dataset.hash ? '#' + tabs[i].dataset.hash : location.pathname + location.search); pick(i); }
+    t.addEventListener('click', function () { go(k); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var i = (k + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; go(i); tabs[i].focus();
+    });
+  });
+
+  /* 依網址 #編號 決定顯示哪個分頁、哪一章 */
+  function route(scroll) {
+    var id = decodeURIComponent(location.hash.slice(1)), target = id && document.getElementById(id);
+    if (tabs.length) {
+      var i = tabs.findIndex(function (t) { return id && (t.dataset.hash === id || (target && pane(t).contains(target))); });
+      pick(i < 0 ? 0 : i);
+    }
+    if (!target) { pagers.forEach(function (P) { if (!P.L.hidden) P.show(0); }); return; } // 沒指定章節就回到第一章
+    pagers.forEach(function (P) { var k = P.secs.findIndex(function (s) { return s.contains(target); }); if (k >= 0) P.show(k); });
+    if (scroll) target.scrollIntoView({ behavior: 'instant' });
+  }
+  window.addEventListener('popstate', function () { route(true); });
+  window.addEventListener('hashchange', function () { route(true); });
+  route(true);
+
+  /* ---------- 練習題 ---------- */
+  var Q = $('#qz');
+  if (Q) (function () {
+    var KEY = 'quiz-wrong:' + location.pathname.split('/').pop(), items = $$('.quiz > li', Q);
+    var bar = $('.quiz-bar'), score = $('.quiz-score'), allBox = $('#qz-all'), reset = $('#qz-reset'), article = Q.closest('.question');
+    var wrong = store(KEY) || [], only = false, done = 0, ok = 0;
+    items.forEach(function (li) {
+      var p = $('p', li).cloneNode(true); $$('small', p).forEach(function (s) { s.remove(); }); li._id = clean(p.textContent);
+      var b = $$('.opts button', li); li._mc = !li.dataset.fill && b.length > 2 ? b : null;
+      if (!li._mc) return;
+      li._mc.forEach(function (x, i) { x._from = 'ABCD'[i]; x._text = x.textContent.replace(/^\([A-D]\)\s*/, ''); });
+      li._why = []; var w = document.createTreeWalker($('.why', li), NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) if (/\([A-D]\)/.test(n.nodeValue)) li._why.push([n, n.nodeValue]);
+    });
+    wrong = wrong.filter(function (id) { return items.some(function (li) { return li._id === id; }); });
+    var wBtn = el('button', 'qz-wrong'); wBtn.type = 'button'; bar.appendChild(wBtn);
+    var note = el('p', 'qz-note'); note.setAttribute('role', 'status'); bar.after(note);
+
+    function live() { return items.filter(function (li) { return !li.classList.contains('qz-off'); }); }
+    function draw() {
+      score.innerHTML = '已作答 <b>' + done + '</b>／' + live().length + '，答對 <b>' + ok + '</b> 題';
+      wBtn.textContent = only ? '← 回到全部題目' : '錯題本（' + wrong.length + '）';
+      wBtn.disabled = !only && !wrong.length; wBtn.setAttribute('aria-pressed', only);
+    }
+    function shuffle(li) { // 打亂選項，解析裡的 (A)(B)(C)(D) 一起更新
+      if (!li._mc) return;
+      var a = li._mc.slice(), map = {};
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+      a.forEach(function (b, k) { map[b._from] = 'ABCD'[k]; b.textContent = '(' + 'ABCD'[k] + ') ' + b._text; b.parentNode.appendChild(b); });
+      li._why.forEach(function (x) { x[0].nodeValue = x[1].replace(/\(([A-D])\)/g, function (m, c) { return '(' + map[c] + ')'; }); });
+    }
+    function clear(mix) {
+      items.forEach(function (li) {
+        li.classList.remove('answered', 'right', 'wrong'); $('.result', li).textContent = '';
+        $$('.picked', li).forEach(function (b) { b.classList.remove('picked'); });
+        var i = $('input', li); if (i) { i.value = ''; i.readOnly = false; }
+        if (mix) shuffle(li);
+      });
+      done = ok = 0; allBox.checked = false; Q.classList.remove('reveal'); note.textContent = '';
+    }
+    function filter() {
+      items.forEach(function (li) { li.classList.toggle('qz-off', only && wrong.indexOf(li._id) < 0); });
+      $$('ol.quiz', Q).forEach(function (ol) { var none = !$('li:not(.qz-off)', ol); ol.classList.toggle('qz-off', none); if (ol.previousElementSibling) ol.previousElementSibling.classList.toggle('qz-off', none); });
+    }
+    function mark(li, right) {
+      li.classList.add('answered', right ? 'right' : 'wrong');
+      $('.result', li).textContent = right ? '答對了！' : '答錯了，已加入錯題本。';
+      done++; if (right) ok++;
+      var k = wrong.indexOf(li._id);
+      if (right && k >= 0) wrong.splice(k, 1); else if (!right && k < 0) wrong.push(li._id);
+      store(KEY, wrong); draw();
+      if (done === live().length) note.textContent = only && !wrong.length ? '錯題都答對了，很棒！' : '全部做完了，答對 ' + ok + ' 題。' + (wrong.length ? '可以按「錯題本」只練答錯的題目。' : '');
+    }
+    // 統一全形／半形、大小寫與空白，並去掉常見單位
+    function norm(s) { return s.normalize('NFKC').toUpperCase().replace(/\s/g, '').replace(/(分貝|DB|DBA|小時|年|人|分鐘|毫升|ML|種|項)$/, ''); }
+    items.forEach(function (li) {
+      if (li.dataset.fill) {
+        $('form', li).addEventListener('submit', function (e) {
+          e.preventDefault(); var i = $('input', li), v = norm(i.value);
+          if (li.classList.contains('answered')) return;
+          if (!v) { i.focus(); return; }
+          i.readOnly = true; mark(li, li.dataset.fill.split('|').some(function (a) { return norm(a) === v; }));
+        });
+        return;
+      }
+      $$('.opts button', li).forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (li.classList.contains('answered')) return;
+          b.classList.add('picked'); mark(li, b.dataset.v === li.dataset.ans);
+        });
+      });
+    });
+    allBox.addEventListener('change', function () { Q.classList.toggle('reveal', allBox.checked); });
+    reset.textContent = '重新作答（打亂選項）';
+    reset.addEventListener('click', function () { clear(true); filter(); draw(); article.scrollIntoView({ behavior: 'instant' }); });
+    wBtn.addEventListener('click', function () { only = !only; clear(true); filter(); draw(); article.scrollIntoView({ behavior: 'instant' }); });
+    draw();
+  })();
+
+  /* ---------- 全站搜尋 ---------- */
+  var openBtn = el('button', 'search-btn', '搜尋'); openBtn.type = 'button'; openBtn.setAttribute('aria-haspopup', 'dialog');
+  $('.site-header .inner').appendChild(openBtn);
+  center(siteNav, $('.site-nav a.active')); // 搜尋按鈕放好後才量得準
+  var dlg = el('dialog', 'search'); dlg.setAttribute('aria-label', '全站搜尋');
+  dlg.innerHTML = '<div class="search-top"><input type="search" placeholder="輸入關鍵字，例如 PDCA、噪音" aria-label="搜尋關鍵字" autocomplete="off"><button type="button" class="btn">關閉</button></div><p class="search-info" role="status"></p><div class="search-list"></div>';
+  document.body.appendChild(dlg);
+  var box = $('input', dlg), info = $('.search-info', dlg), list = $('.search-list', dlg), index = null, timer;
+  function plain(s) { return s.normalize('NFKC').toLowerCase(); }
+  function kind(n) {
+    return n.closest('.quiz') ? '練習題' : n.closest('.best') ? '最佳解答' : n.closest('.memo') ? '記憶技巧' : n.closest('.stem') ? '題目' : n.closest('.icard, .info') ? '圖卡' : '重點';
+  }
+  var PICK = 'p, li, tr, dl > div, div.stem, h3, h4';
+  function scan(doc, url, course) {
+    var out = [], seen = {};
+    $$('main .question[id], main .reflection[id]', doc).forEach(function (s) {
+      var h = $('h2', s), title = h ? clean(h.textContent) : '';
+      $$('h2, ' + PICK, s).forEach(function (n) {
+        if ($(PICK, n) || n.closest('.why, .result, .sheet-head, thead')) return;
+        var x = clean($$('th, td, dt, dd', n).length ? $$('th, td, dt, dd', n).map(function (c) { return clean(c.textContent); }).join('　') : n.textContent);
+        if (x.length < 2 || seen[x]) return; seen[x] = 1;
+        out.push({ u: url, id: s.id, c: course, t: title, k: kind(n), x: x, r: clean(n.textContent), q: plain(x) });
+      });
+    });
+    return out;
+  }
+  function load() {
+    if (index) return index;
+    index = Promise.all($$('a', siteNav).filter(function (a) { return !/index\.html$/.test(a.getAttribute('href')); }).map(function (a) {
+      return fetch(a.href).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) { return scan(new DOMParser().parseFromString(h, 'text/html'), a.href, a.textContent); });
+    })).then(function (r) { return [].concat.apply([], r); });
+    index.catch(function () { index = null; });
+    return index;
+  }
+  function paint(parent, text, words) { // 只截取關鍵字附近並標示，全程當純文字處理
+    var low = plain(text), same = low.length === text.length, at = same ? Math.min.apply(null, words.map(function (w) { return low.indexOf(w); })) : 0;
+    var a = Math.max(0, at - 24), s = text.slice(a, a + 110), l = plain(s), i = 0;
+    if (a) parent.append('…');
+    while (i < s.length) {
+      var hit = same && words.filter(function (w) { return l.startsWith(w, i); }).sort(function (p, q) { return q.length - p.length; })[0];
+      if (hit) { parent.appendChild(el('mark', '', s.substr(i, hit.length))); i += hit.length; } else { parent.append(s[i]); i++; }
+    }
+    if (a + 110 < text.length) parent.append('…');
+  }
+  function run() {
+    var words = plain(box.value).split(/\s+/).filter(Boolean); list.textContent = '';
+    if (!words.length) { info.textContent = '可以搜尋所有課程的重點、解答和練習題。多個關鍵字用空格分開。'; return; }
+    info.textContent = '搜尋中…';
+    load().then(function (idx) {
+      if (plain(box.value).split(/\s+/).filter(Boolean).join() !== words.join()) return;
+      var hits = idx.filter(function (e) { return words.every(function (w) { return e.q.indexOf(w) >= 0; }); });
+      info.textContent = hits.length ? '找到 ' + hits.length + ' 筆' + (hits.length > 60 ? '，先顯示前 60 筆' : '') : '找不到「' + box.value.trim() + '」，換個關鍵字試試。';
+      hits.slice(0, 60).forEach(function (e) {
+        var a = el('a'); a.href = e.u.split('#')[0] + '#' + e.id;
+        a.appendChild(el('small', '', e.c + '｜' + e.t + '｜' + e.k)); var s = el('span'); paint(s, e.x, words); a.appendChild(s);
+        a.addEventListener('click', function (ev) {
+          try { sessionStorage.setItem('jump', JSON.stringify([e.id, e.r])); } catch (x) {}
+          if (new URL(a.href).pathname !== location.pathname) return;
+          ev.preventDefault(); dlg.close(); if (location.hash !== '#' + e.id) history.pushState(null, '', '#' + e.id); route(true); jump();
+        });
+        list.appendChild(a);
+      });
+    }, function () { info.textContent = '無法載入搜尋資料。請確認網路連線，或改用線上網站。'; });
+  }
+  function jump() { // 從搜尋結果進來時，捲到那一段並短暫標示
+    var j; try { j = JSON.parse(sessionStorage.getItem('jump')); sessionStorage.removeItem('jump'); } catch (e) {}
+    if (!j || location.hash !== '#' + j[0]) return;
+    var s = document.getElementById(j[0]), n = s && $$('h2, ' + PICK, s).filter(function (x) { return clean(x.textContent) === j[1]; })[0];
+    if (!n) return;
+    for (var d = n.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    requestAnimationFrame(function () { n.scrollIntoView({ block: 'center', behavior: 'instant' }); n.classList.add('flash'); setTimeout(function () { n.classList.remove('flash'); }, 2500); });
+  }
+  function openSearch() { if (!dlg.open) dlg.showModal(); box.select(); run(); load().catch(function () {}); }
+  openBtn.addEventListener('click', openSearch);
+  $('.btn', dlg).addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  box.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 150); });
+  document.addEventListener('keydown', function (e) { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); } });
+  jump();
+
+  /* ---------- 回到頂端 ---------- */
+  var topBtn = $('.to-top');
+  function onScroll() { if (topBtn) topBtn.classList.toggle('show', window.scrollY > 600); pagers.forEach(function (P) { P.spy(); }); }
+  if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();

@@ -6,7 +6,7 @@
 <title>工業衛生概論｜期末考重點與練習題</title>
 <meta name="claude:search" content="工業衛生概論期末考複習：職業安全衛生管理系統、壓力與疲勞、噪音與振動、人因工程、危害性化學品管理。含必背數字、圖解、口訣、問答題解答，以及可即時對答案的選擇與填充練習。">
 <meta name="description" content="工業衛生概論期末考五章重點、必背數字、問答題解答與練習題。">
-<link rel="stylesheet" href="../assets/style.css?v=17">
+<link rel="stylesheet" href="../assets/style.css?v=18">
 </head>
 <body>
 
@@ -31,7 +31,9 @@
     <div class="breadcrumb"><a href="../index.html">首頁</a> ／ 課程分頁</div>
     <h1>工業衛生概論</h1>
     <p class="en">Introduction to Industrial Hygiene · 期末考 12 月 30 日</p>
+    <details class="help"><summary>使用說明</summary>
     <p class="lead">五個考試章節各有圖解、重點表、口訣和問答題最佳解答；11 題問答另外集中在「問答題」分頁。時間不夠時，先背「必背數字」，再看綠色框的最佳解答，最後做練習題。</p>
+    </details>
     <div class="toolbar">
       <button class="btn primary" data-toggle-answers="open">顯示問答解答</button>
       <button class="btn" data-toggle-answers="close">隱藏問答解答（自我練習）</button>
@@ -42,7 +44,7 @@
 
 <div class="exam-tabs" role="tablist" aria-label="內容">
   <button type="button" role="tab" id="tab-main" aria-controls="pane-main" aria-selected="true">章節重點與練習</button>
-  <button type="button" role="tab" id="tab-qa" aria-controls="pane-qa" aria-selected="false" tabindex="-1">問答題</button>
+  <button type="button" role="tab" id="tab-qa" data-hash="qa" aria-controls="pane-qa" aria-selected="false" tabindex="-1">問答題</button>
 </div>
 
 <div class="layout" id="pane-main" role="tabpanel" aria-labelledby="tab-main">
@@ -79,77 +81,6 @@
   營建工程安全學士學位學程｜學習心得網站 · 工業衛生概論 · 個人學習整理，僅供課業複習參考
 </footer>
 
-<script src="../assets/main.js?v=17"></script>
-<script>
-(function () {
-  var done = 0, ok = 0, D = document.getElementById('qz-done'), K = document.getElementById('qz-ok'), Q = document.getElementById('qz');
-  var items = document.querySelectorAll('.quiz > li');
-  function mark(li, right) {
-    li.classList.add('answered', right ? 'right' : 'wrong');
-    li.querySelector('.result').textContent = right ? '答對了！' : '答錯了，看看下面的解析。';
-    done++; if (right) ok++; D.textContent = done; K.textContent = ok;
-  }
-  // 統一全形／半形、大小寫與空白，並去掉常見單位
-  function norm(s) { return s.normalize('NFKC').toUpperCase().replace(/\s/g, '').replace(/(分貝|DB|DBA|小時|年|人|分鐘|毫升|ML|種|項)$/, ''); }
-  items.forEach(function (li) {
-    if (li.dataset.fill) {
-      li.querySelector('form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var i = li.querySelector('input'), v = norm(i.value);
-        if (li.classList.contains('answered')) return;
-        if (!v) { i.focus(); return; }
-        i.readOnly = true; mark(li, li.dataset.fill.split('|').some(function (a) { return norm(a) === v; }));
-      });
-      return;
-    }
-    li.querySelectorAll('.opts button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (li.classList.contains('answered')) return;
-        b.classList.add('picked'); mark(li, b.dataset.v === li.dataset.ans);
-      });
-    });
-  });
-  // 分頁：#qa 開頭的網址開啟問答題，其餘開啟章節重點
-  var tabs = [document.getElementById('tab-main'), document.getElementById('tab-qa')];
-  function show(i) {
-    tabs.forEach(function (t, k) {
-      t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = k !== i;
-    });
-  }
-  function pick(i) { show(i); history.replaceState(null, '', i ? '#qa' : location.pathname + location.search); window.dispatchEvent(new Event('scroll')); }
-  tabs.forEach(function (t, k) {
-    t.addEventListener('click', function () { pick(k); });
-    t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { pick(1 - k); tabs[1 - k].focus(); } });
-  });
-  function route() {
-    show(/^#qa/.test(location.hash) ? 1 : 0);
-    var t = location.hash.length > 3 && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView();
-  }
-  window.addEventListener('hashchange', route); route();
-  var ans = document.querySelectorAll('#pane-qa details.best'), tg = document.getElementById('qa-toggle');
-  function sync() { var hid = Array.prototype.every.call(ans, function (d) { return !d.open; }); tg.textContent = hid ? '顯示所有解答' : '隱藏所有解答'; tg.setAttribute('aria-pressed', hid); }
-  tg.addEventListener('click', function () { var open = tg.getAttribute('aria-pressed') === 'true'; ans.forEach(function (d) { d.open = open; }); });
-  ans.forEach(function (d) { d.addEventListener('toggle', sync); });
-  // 練習題獨立列印：只印練習題；題目卷不印作答與答案
-  document.querySelectorAll('[data-sheet]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var c = document.body.classList; c.add(b.dataset.of === 'qa' ? 'print-qa' : 'print-quiz'); c.toggle('print-key', b.dataset.sheet === 'key');
-      window.print();
-    });
-  });
-  window.addEventListener('afterprint', function () { document.body.classList.remove('print-quiz', 'print-qa', 'print-key'); });
-  document.getElementById('qz-all').addEventListener('change', function () { Q.classList.toggle('reveal', this.checked); });
-  document.getElementById('qz-reset').addEventListener('click', function () {
-    items.forEach(function (li) {
-      li.classList.remove('answered', 'right', 'wrong'); li.querySelector('.result').textContent = '';
-      li.querySelectorAll('.picked').forEach(function (b) { b.classList.remove('picked'); });
-      var i = li.querySelector('input'); if (i) { i.value = ''; i.readOnly = false; }
-    });
-    done = ok = 0; D.textContent = K.textContent = 0; document.getElementById('qz-all').checked = false; Q.classList.remove('reveal');
-    document.getElementById('ih6').scrollIntoView();
-  });
-})();
-</script>
+<script src="../assets/main.js?v=18"></script>
 </body>
 </html>
