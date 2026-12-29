@@ -299,6 +299,7 @@
   }
   function openSearch() { if (!dlg.open) dlg.showModal(); box.select(); run(); load().catch(function () {}); }
   openBtn.addEventListener('click', openSearch);
+  $$('[data-open-search]').forEach(function (b) { b.addEventListener('click', openSearch); });
   $('.btn', dlg).addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   box.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 150); });
