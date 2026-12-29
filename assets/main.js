@@ -225,6 +225,34 @@
     draw();
   })();
 
+  /* ---------- 錯誤選項：作答後滑鼠移入、點選或用鍵盤停留時，顯示音標與中文 ---------- */
+  if ($('.opts [data-w]')) (function () {
+    var tip = el('div'); tip.id = 'opt-tip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.appendChild(tip);
+    var cur = null;
+    function hide() { if (cur) cur.removeAttribute('aria-describedby'); cur = null; tip.hidden = true; }
+    function show(b) {
+      if (!b.closest('.answered, .reveal')) return; // 作答前不顯示，避免透露答案
+      if (cur && cur !== b) hide();
+      cur = b; tip.textContent = '';
+      var d = b.dataset.w.split('#');
+      if (d[0]) tip.appendChild(el('div', '', d[0]));
+      d[1].split(';').forEach(function (x) {
+        var p = x.split('|'), r = el('div'), w = el('b', '', p[0]), k = el('i', '', '[' + p[1] + ']'); w.lang = k.lang = 'en';
+        r.appendChild(w); r.appendChild(k); r.appendChild(document.createTextNode(p[2])); tip.appendChild(r);
+      });
+      tip.hidden = false; b.setAttribute('aria-describedby', 'opt-tip');
+      var q = b.getBoundingClientRect(), t = tip.getBoundingClientRect(), top = q.top - t.height - 8;
+      tip.style.left = Math.max(8, Math.min(q.left, document.documentElement.clientWidth - t.width - 8)) + 'px';
+      tip.style.top = (top < 130 ? q.bottom + 8 : top) + 'px'; // 上方有固定選單，放不下就放下面
+    }
+    function at(e) { return e.target.closest && e.target.closest('.opts [data-w]'); }
+    document.addEventListener('mouseover', function (e) { var b = at(e); if (b) show(b); else if (cur) hide(); });
+    document.addEventListener('focusin', function (e) { var b = at(e); if (b) show(b); else if (cur) hide(); });
+    document.addEventListener('click', function (e) { var b = at(e); if (b) show(b); else if (cur) hide(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) hide(); });
+    window.addEventListener('scroll', function () { if (cur) hide(); }, { passive: true });
+  })();
+
   /* ---------- 全站搜尋 ---------- */
   var openBtn = el('button', 'search-btn', '搜尋'); openBtn.type = 'button'; openBtn.setAttribute('aria-haspopup', 'dialog');
   $('.site-header .inner').appendChild(openBtn);
