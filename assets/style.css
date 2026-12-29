@@ -801,6 +801,11 @@ tbody tr:nth-child(even) td { background: #f8f9fa; }
 }
 
 /* ===== 待辦事項、SSL VPN ===== */
+.eng-unit + .eng-unit { margin-top: 40px; } .eng-unit h3 small { margin-left: 10px; font-size: 15px; font-weight: 400; color: var(--ink-2); } .eng-unit h4 { margin: 18px 0 6px; font-size: 17px; color: var(--brand); }
+.eng-w td:first-child { width: 32%; } .eng-w td:nth-child(2) { width: 24%; } .eng-w td:first-child b { font-size: 17px; }
+.say { min-height: 32px; padding: 0 10px; margin-left: 4px; border: 1px solid #b9c3cf; border-radius: 4px; background: #fff; font: inherit; font-size: 14px; color: var(--brand-2); cursor: pointer; white-space: nowrap; } .say:hover { border-color: var(--brand-2); }
+.eng-p { list-style: none; margin: 0; padding: 0; } .eng-p li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); } .eng-p small { display: block; font-size: 15px; color: var(--ink-2); }
+.eng-n { margin: 12px 0 0; } .eng-n b { margin-right: 10px; color: var(--brand-2); } @media (max-width: 600px) { .eng-w td:first-child, .eng-w td:nth-child(2) { width: auto; } .say { min-height: 40px; } }
 .vpn-set { margin: 0; } .vpn-set > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .vpn-set dt { font-weight: 700; color: var(--brand-2); } .vpn-set dd { margin: 0; font-size: 18px; font-weight: 700; overflow-wrap: anywhere; } .vpn-set small { display: block; font-size: 14.5px; font-weight: 400; color: var(--ink-2); } .vpn-set .btn { min-height: 44px; }
 .shots { list-style: none; counter-reset: shot; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px 24px; }

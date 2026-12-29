@@ -306,6 +306,15 @@
   document.addEventListener('keydown', function (e) { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); } });
   jump();
 
+  /* ---------- 英文發音 ---------- */
+  $$('[data-say]').forEach(function (b) {
+    if (!window.speechSynthesis) { b.hidden = true; return; }
+    b.addEventListener('click', function () {
+      var u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = 'en-US'; u.rate = .9;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    });
+  });
+
   /* ---------- 複製設定值 ---------- */
   $$('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
