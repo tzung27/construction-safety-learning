@@ -322,6 +322,8 @@
     function draw() {
       var open = 0;
       todos.forEach(function (t) {
+        var os = $('.todo-open span', t);
+        if (os && t.dataset.open) { var w = new Date(t.dataset.open) > Date.now(), end = new Date(t.dataset.due) < Date.now(); os.textContent = w ? '尚未開放' : end ? '' : '已開放'; os.className = w ? 'wait' : ''; }
         var b = $$('.checks input', t), n = b.filter(function (x) { return x.checked; }).length, all = n === b.length;
         t.classList.toggle('finished', all); if (!all) open++;
         var tag = $('.todo-left', t); if (all) { tag.textContent = '已完成'; tag.className = 'todo-left done'; } else badge(tag, t.dataset.due);
@@ -355,8 +357,10 @@
     function cal() {
       var grid = $('.cal-grid'), ol = $('.cal-list'), now = key(new Date(day(Date.now()) * 864e5)), ev = [];
       if (!grid) return;
-      todos.forEach(function (t) {
-        if (t.dataset.due) ev.push({ d: key(new Date(day(t.dataset.due) * 864e5)), t: clean($('h2', t).textContent), h: '#' + t.id, ok: t.classList.contains('finished'), c: /考/.test($('.q-no', t).textContent) ? ' exam' : '' });
+      todos.forEach(function (t) { // 開始日與截止日不同天才另外標示
+        var o = t.dataset.open;
+        if (o && day(o) !== day(t.dataset.due)) ev.push({ d: key(new Date(day(o) * 864e5)), t: '開始繳交：' + clean($('h2', t).textContent), h: '#' + t.id, ok: t.classList.contains('finished'), c: ' open' });
+        if (t.dataset.due) ev.push({ d: key(new Date(day(t.dataset.due) * 864e5)), t: (/考/.test($('.q-no', t).textContent) ? '' : '截止：') + clean($('h2', t).textContent), h: '#' + t.id, ok: t.classList.contains('finished'), c: /考/.test($('.q-no', t).textContent) ? ' exam' : '' });
       });
       mine.forEach(function (x) { if (x.d) ev.push({ d: x.d, t: x.t, h: '#mine', ok: x.ok, c: '' }); });
       function link(e, cls) { var a = el('a', cls + (e.ok ? ' ok' : ''), e.t); a.href = e.h; if (e.ok) a.setAttribute('aria-label', e.t + '（已完成）'); return a; }
