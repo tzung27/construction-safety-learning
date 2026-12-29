@@ -482,3 +482,26 @@ details.answer > .inner { padding: 16px 14px 18px; }
 .fill .right input { border-color: var(--ok); background: var(--ok-soft); }
 .fill .wrong input { border-color: var(--warn); background: var(--warn-soft); }
 @media (max-width: 600px) { .sds { columns: 1; } .ih-fig { overflow-x: auto; } .ih-fig svg { min-width: 520px; } }
+
+/* ===== 練習題獨立列印 ===== */
+.sheet-head { display: none; }
+.qz-print { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+@media print {
+  .qz-print { display: none; }
+  .print-quiz .course-hero, .print-quiz .question:not(#ih6), .print-quiz .q-head, .print-quiz .quiz-intro, .print-quiz .quiz-bar, .print-quiz #qz-reset, .print-quiz .result, .print-quiz .fill form { display: none !important; }
+  .print-quiz .question, .print-quiz .q-body { border: 0; padding: 0; margin: 0; }
+  .print-quiz .sheet-head { display: block; margin-bottom: 8px; border-bottom: 2px solid #000; }
+  .print-quiz .sheet-head h2 { margin: 0; font-size: 18pt; }
+  .print-quiz .sheet-head p { margin: 4px 0; font-size: 11pt; }
+  .print-quiz .key-only { display: none; }
+  .print-key .key-only { display: inline; }
+  .print-key .q-only { display: none; }
+  .print-quiz .quiz > li { padding: 5px 0; break-inside: avoid; }
+  .print-quiz .quiz > li > p { margin: 0 0 3px; font-size: 11pt; }
+  .print-quiz .opts { gap: 2px 18px; }
+  .print-quiz .opts button { min-height: 0; padding: 0; border: 0 !important; background: none !important; color: #000 !important; font-size: 10.5pt; font-weight: 400 !important; }
+  .print-quiz:not(.print-key) .quiz .why { display: none !important; }
+  .print-key .quiz .why { display: block !important; margin: 2px 0 0; padding: 0; border: 0; background: none; font-size: 10.5pt; }
+  .print-key .quiz .why p { display: inline; margin: 0 8px 0 0; line-height: 1.5; }
+  .print-key .quiz .why .verdict { font-size: 10.5pt; }
+}
