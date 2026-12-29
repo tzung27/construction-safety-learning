@@ -42,7 +42,7 @@
   var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   function spy() {
     var y = window.scrollY + 160, idx = -1;
-    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    targets.forEach(function (t, i) { if (t && t.offsetParent && t.offsetTop <= y) idx = i; });
     links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
     var top = document.querySelector('.to-top');
     if (top) top.classList.toggle('show', window.scrollY > 600);

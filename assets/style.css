@@ -488,7 +488,7 @@ details.answer > .inner { padding: 16px 14px 18px; }
 .qz-print { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 @media print {
   .qz-print { display: none; }
-  .print-quiz .course-hero, .print-quiz .question:not(#ih6), .print-quiz .q-head, .print-quiz .quiz-intro, .print-quiz .quiz-bar, .print-quiz #qz-reset, .print-quiz .result, .print-quiz .fill form { display: none !important; }
+  .print-quiz .course-hero, .print-quiz .exam-tabs, .print-quiz .question:not(#ih6), .print-quiz .q-head, .print-quiz .quiz-intro, .print-quiz .quiz-bar, .print-quiz #qz-reset, .print-quiz .result, .print-quiz .fill form { display: none !important; }
   .print-quiz .question, .print-quiz .q-body { border: 0; padding: 0; margin: 0; }
   .print-quiz .sheet-head { display: block; margin-bottom: 8px; border-bottom: 2px solid #000; }
   .print-quiz .sheet-head h2 { margin: 0; font-size: 18pt; }
@@ -504,4 +504,31 @@ details.answer > .inner { padding: 16px 14px 18px; }
   .print-key .quiz .why { display: block !important; margin: 2px 0 0; padding: 0; border: 0; background: none; font-size: 10.5pt; }
   .print-key .quiz .why p { display: inline; margin: 0 8px 0 0; line-height: 1.5; }
   .print-key .quiz .why .verdict { font-size: 10.5pt; }
+}
+
+/* ===== 問答題分頁 ===== */
+.qa-item { padding: 4px 0 18px; }
+.qa-item + .qa-item { border-top: 1px solid var(--line); padding-top: 18px; }
+.qa-item h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.5; color: var(--brand); }
+.qa-hint > summary { cursor: pointer; font-weight: 700; color: var(--brand-2); padding: 6px 0; }
+.qa-hint p { margin: 0 0 6px; padding: 8px 12px; background: #fff4d1; border-radius: 8px; font-weight: 700; }
+.qa-lines { display: none; }
+.qa-intro { background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 18px; }
+.qa-intro p { margin: 0; }
+@media print {
+  .qa-hint { display: none; }
+  .print-qa .course-hero, .print-qa .exam-tabs, .print-qa .qa-intro { display: none !important; }
+  .print-qa .sheet-head { display: block; margin-bottom: 10px; border-bottom: 2px solid #000; }
+  .print-qa .sheet-head h2 { margin: 0; font-size: 18pt; }
+  .print-qa .sheet-head p { margin: 4px 0; font-size: 11pt; }
+  .print-qa .key-only { display: none; } .print-qa.print-key .key-only { display: inline; } .print-qa.print-key .q-only { display: none; }
+  .print-qa .question { border: 0; margin: 0 0 6px; overflow: visible; }
+  .print-qa .q-head { break-after: avoid; background: none; color: #000; padding: 6px 0 2px; } .print-qa .q-head h2 { font-size: 14pt; margin: 0; } .print-qa .q-head .en, .print-qa .q-no { display: none; }
+  .print-qa .q-body { padding: 0; }
+  .print-qa .qa-item { break-inside: avoid; padding: 6px 0 8px; }
+  .print-qa .qa-item h3 { font-size: 12pt; color: #000; margin: 0 0 4px; }
+  .print-qa:not(.print-key) .best { display: none !important; }
+  .print-qa:not(.print-key) .qa-lines { display: block; }
+  .qa-lines i { display: block; height: 9mm; border-bottom: 1px solid #999; }
+  .print-qa .best { padding: 6px 12px; font-size: 11pt; line-height: 1.55; margin-top: 4px; } .print-qa .best > summary { font-size: 11.5pt; }
 }
